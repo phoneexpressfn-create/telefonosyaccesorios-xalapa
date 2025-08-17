@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CelFix - Teléfonos y Accesorios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .cart-badge { animation: bounce 0.3s ease-in-out; }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-blue-600">📱 CelFix</div>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#phones" class="text-gray-700 hover:text-blue-600 font-medium">Teléfonos</a>
+                    <a href="#accessories" class="text-gray-700 hover:text-blue-600 font-medium">Accesorios</a>
+                    <a href="#offers" class="text-gray-700 hover:text-blue-600 font-medium">Ofertas</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button id="cart-btn" class="relative bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                        🛒 Carrito
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-purple-700 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-6">Los Mejores Teléfonos y Accesorios</h1>
+            <p class="text-xl mb-8">Encuentra la tecnología más avanzada al mejor precio</p>
+            <button onclick="document.getElementById('phones').scrollIntoView({behavior: 'smooth'})" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                Ver Productos
+            </button>
+        </div>
+    </section>
+
+    <!-- Phones Section -->
+    <section id="phones" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">📱 Teléfonos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Honor X7c -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2">Honor X7c</h3>
+                        <p class="text-gray-600 mb-3 text-sm">128GB, Cámara 108MP, Batería 6000mAh</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">$3,999</span>
+                            <button onclick="addToCart('Honor X7c', 3999)" class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Honor X9c -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-purple-100 to-purple-200 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2">Honor X9c</h3>
+                        <p class="text-gray-600 mb-3 text-sm">256GB, 5G, Cámara 50MP Triple</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">$6,799</span>
+                            <button onclick="addToCart('Honor X9c', 6799)" class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung A26 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-indigo-100 to-indigo-200 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2">Samsung Galaxy A26</h3>
+                        <p class="text-gray-600 mb-3 text-sm">128GB, Cámara 48MP, One UI</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">$3,399</span>
+                            <button onclick="addToCart('Samsung Galaxy A26', 3399)" class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Samsung A16 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-teal-100 to-teal-200 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2">Samsung Galaxy A16</h3>
+                        <p class="text-gray-600 mb-3 text-sm">64GB, Pantalla Super AMOLED</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">$3,799</span>
+                            <button onclick="addToCart('Samsung Galaxy A16', 3799)" class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moto G35 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2">Moto G35</h3>
+                        <p class="text-gray-600 mb-3 text-sm">128GB, Cámara 50MP, Android Puro</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">$3,999</span>
+                            <button onclick="addToCart('Moto G35', 3999)" class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moto G24 -->
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center">
+                        <div class="text-5xl">📱</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2">Moto G24</h3>
+                        <p class="text-gray-600 mb-3 text-sm">128GB, Cámara 50MP, Batería 5000mAh</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-600">$3,499</span>
+                            <button onclick="addToCart('Moto G24', 3499)" class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section id="accessories" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">🎧 Accesorios</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Accessory 1 -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+                        <div class="text-4xl">🎧</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">AirPods Pro</h3>
+                        <p class="text-sm text-gray-600 mb-3">Cancelación de ruido</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-blue-600">$249</span>
+                            <button onclick="addToCart('AirPods Pro', 249)" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 2 -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-red-100 to-red-200 flex items-center justify-center">
+                        <div class="text-4xl">🔋</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">Power Bank</h3>
+                        <p class="text-sm text-gray-600 mb-3">20,000mAh, Carga Rápida</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-blue-600">$45</span>
+                            <button onclick="addToCart('Power Bank', 45)" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 3 -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-green-100 to-green-200 flex items-center justify-center">
+                        <div class="text-4xl">🛡️</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">Funda Protectora</h3>
+                        <p class="text-sm text-gray-600 mb-3">Resistente a caídas</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-blue-600">$25</span>
+                            <button onclick="addToCart('Funda Protectora', 25)" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accessory 4 -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                    <div class="h-48 bg-gradient-to-br from-yellow-100 to-yellow-200 flex items-center justify-center">
+                        <div class="text-4xl">⚡</div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold mb-2">Cargador Inalámbrico</h3>
+                        <p class="text-sm text-gray-600 mb-3">15W, Compatible con todos</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-lg font-bold text-blue-600">$35</span>
+                            <button onclick="addToCart('Cargador Inalámbrico', 35)" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700 transition-colors">
+                                Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" class="py-16 bg-gradient-to-r from-orange-400 to-red-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">🔥 Ofertas Especiales</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4">Combo Teléfono + Accesorios</h3>
+                    <p class="mb-6">Compra cualquier teléfono y obtén 20% de descuento en accesorios</p>
+                    <button onclick="showOffer('combo')" class="bg-white text-orange-500 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Ver Oferta
+                    </button>
+                </div>
+                <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-xl p-8 text-center">
+                    <h3 class="text-2xl font-bold mb-4">Envío Gratis</h3>
+                    <p class="mb-6">En compras superiores a $100. Válido por tiempo limitado</p>
+                    <button onclick="showOffer('shipping')" class="bg-white text-orange-500 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Aprovechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">🛒 Tu Carrito</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="cart-items" class="space-y-4 mb-6">
+                <p class="text-gray-500 text-center">Tu carrito está vacío</p>
+            </div>
+            <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-xl font-bold">Total:</span>
+                    <span id="cart-total" class="text-xl font-bold text-blue-600">$0</span>
+                </div>
+                <button id="checkout-btn" onclick="checkout()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-300" disabled>
+                    Solicitar Cotización
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">📱 CelFix</h3>
+                    <p class="text-gray-300">Tu tienda de confianza para teléfonos y accesorios de última generación. Precios de contado disponibles.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contacto</h4>
+                    <p class="text-gray-300">📧 contacto@celfix.mx</p>
+                    <p class="text-gray-300">📞 Contáctanos para precios y disponibilidad</p>
+                    <p class="text-gray-300">💬 WhatsApp: +52 228 538 2600</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Síguenos</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-blue-400">Facebook</a>
+                        <a href="#" class="hover:text-blue-400">Instagram</a>
+                        <a href="#" class="hover:text-blue-400">TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        const cartCount = document.getElementById('cart-count');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const cartModal = document.getElementById('cart-modal');
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            cartCount.textContent = cart.length;
+            cartCount.classList.add('cart-badge');
+            setTimeout(() => cartCount.classList.remove('cart-badge'), 300);
+            updateCart();
+        }
+
+        function updateCart() {
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Tu carrito está vacío</p>';
+                checkoutBtn.disabled = true;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="flex justify-between items-center">
+                        <span>${item.name}</span>
+                        <span>$${item.price}</span>
+                    </div>
+                `).join('');
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                cartTotal.textContent = '$' + total;
+                checkoutBtn.disabled = false;
+            }
+        }
+
+        function checkout() {
+            alert('Gracias por tu interés. Contáctanos en WhatsApp para tu cotización: +52 228 538 2600');
+        }
+
+        document.getElementById('cart-btn').addEventListener('click', () => {
+            cartModal.classList.remove('hidden');
+        });
+
+        function closeCart() {
+            cartModal.classList.add('hidden');
+        }
+
+        function showOffer(type) {
+            if(type === 'combo') {
+                alert('¡Aprovecha el combo Teléfono + Accesorios y ahorra 20%!');
+            } else if(type === 'shipping') {
+                alert('¡Envío gratis en compras mayores a $100!');
+            }
+        }
+    </script>
+</body>
+</html>
